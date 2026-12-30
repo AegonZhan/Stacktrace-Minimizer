@@ -1,0 +1,11 @@
+.git
+.qa*
+.env*
+node_modules
+coverage
+test
+scripts
+web
+bin
+*.md
+llms.txt

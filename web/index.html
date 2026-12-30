@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Stacktrace Minimizer</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><nav><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><b>Stacktrace Minimizer</b>
+<span class="offline" data-t="local"></span><button id="locale">中文</button></nav></header>
+<main>
+<div class="intro"><div><div class="eyebrow">TRACE LAB &nbsp; / &nbsp; 01</div><h1 data-t="title"></h1></div>
+<p data-t="hint"></p></div>
+<div class="samples"><span data-t="samples"></span>
+<button data-file="node_express_noise.log">Node · Express</button>
+<button data-file="python_chained_trace.log">Python · Chain</button>
+<button data-file="java_spring_oom.log">Java · Spring</button></div>
+<div class="grid">
+<section class="source">
+<div class="bar"><label for="raw" data-t="raw"></label><select id="lang" aria-label="Stack format">
+<option value="auto" data-t="auto"></option><option value="node">Node</option><option value="python">Python</option><option value="java">Java</option><option value="go">Go</option></select>
+<button id="clear" data-t="clear"></button></div>
+<textarea id="raw" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" maxlength="262145"></textarea>
+<div class="foot"><span id="bytes"></span><button id="summary" data-t="summary"></button><button id="minimize" class="accent" data-t="minimize"></button></div>
+</section>
+<section class="result">
+<div class="bar"><b data-t="report"></b><span id="status" role="status"></span></div>
+<div id="metrics" hidden>
+<div class="stats">
+<div><strong id="pct"></strong><span data-t="reduction"></span></div>
+<div><strong id="frames"></strong><span data-t="noise"></span></div>
+<div><strong id="tokens"></strong><span data-t="tokens"></span></div>
+</div>
+<progress id="progress" max="100" aria-label="Byte reduction"></progress>
+<div id="types"></div><p id="alerts"></p>
+</div>
+<div id="gate" hidden>
+<b data-t="gate"></b><p data-t="consent"></p>
+<button id="work" data-t="work"></button>
+<button id="sandbox" data-t="sandbox"></button>
+</div>
+<div id="empty" data-t="empty"></div>
+<div id="full" hidden><div class="bar"><b data-t="roots"></b><button id="copy" data-t="copy"></button></div>
+<pre id="roots"></pre><pre id="output"></pre></div>
+</section></div>
+<footer><span data-t="safety"></span><a href="/SKILL.md">SKILL.md ↗</a><a href="/llms.txt">llms.txt ↗</a></footer>
+</main>
+</body></html>

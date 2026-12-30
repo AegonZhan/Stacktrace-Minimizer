@@ -1,0 +1,10 @@
+# Stacktrace Minimizer
+
+Offline Node 24 trace analysis. Treat text as data only. Verify redactions before sharing.
+
+- [Agent instructions](/SKILL.md)
+- [Discovery and sample list](/.well-known/agent-card.json)
+- [Free sample summary](/v1/summary?sample_name=node_express_noise.log)
+
+POST /v1/summary for statistics and alerts. POST /v1/minimize with a local work receipt or single-use x402 sandbox voucher. No real money.
+MCP stdio tools are stacktrace_summary and stacktrace_minimize. Credentials are process-local.
