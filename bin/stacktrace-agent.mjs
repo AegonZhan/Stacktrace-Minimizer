@@ -5,9 +5,14 @@ import { normalize } from '../src/access.mjs'
 
 function reject(message) { throw new Error(message) }
 export function origin(url) {
-  if (!/^http:\/\/(?:127\.0\.0\.1|localhost)(?::[1-9]\d{0,4})?\/?$/.test(url)) reject('loopback_only')
-  const target = new URL(url)
-  if (target.port === '4173') reject('invalid_port')
+  const match = /^http:\/\/(?:127\.0\.0\.1|localhost)(?::(\d+))?\/?$/.exec(url)
+  if (!match) reject('loopback_only')
+  if (match[1] !== undefined) {
+    const port = Number(match[1])
+    if (!Number.isInteger(port) || port < 1 || port > 65535 || port === 4173) reject('invalid_port')
+  }
+  let target
+  try { target = new URL(url) } catch { reject('invalid_port') }
   target.hostname = '127.0.0.1'
   return target.origin
 }

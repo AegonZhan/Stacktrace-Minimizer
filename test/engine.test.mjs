@@ -68,3 +68,22 @@ test('rejects invalid types, invalid Unicode, too many bytes and path traversal'
     assert.throws(()=>analyze({sample_name:samples[0],stacktrace:'x'},full))
   }
 })
+test('masks cloud tokens, JWT, and stops unterminated PEM blocks after 64 lines',()=>{
+  const fakeAws = 'AKIA'+'0'.repeat(16)
+  const fakeGcp = 'AIza'+'A'.repeat(35)
+  const fakeJwt = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MTIzNDUifQ.signaturePlaceholder'
+  const lines = [
+    'Error: ' + fakeAws + ' ' + fakeGcp + ' ' + fakeJwt,
+    'client_secret=dummyValue',
+    '-----BEGIN PRIVATE KEY-----',
+    ...Array.from({length:65}, (_,i) => 'pem-line-' + i),
+    'at businessHandler (src/order.js:42:5)'
+  ]
+  const r = analyze({stacktrace: lines.join('\n')})
+  assert.doesNotMatch(r.minimized, /AKIA0000|AIzaAAAA|signaturePlaceholder|dummyValue|pem-line-0/)
+  assert.match(r.minimized, /\[REDACTED:CLOUD_TOKEN\]/)
+  assert.match(r.minimized, /\[REDACTED:JWT\]/)
+  assert.match(r.minimized, /\[REDACTED:PRIVATE_KEY_TRUNCATED\]/)
+  assert.match(r.minimized, /businessHandler/)
+  assert.ok(r.secret_warnings.some(s => s.type === 'PRIVATE_KEY_UNTERMINATED'))
+})

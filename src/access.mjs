@@ -1,4 +1,4 @@
-import { randomBytes, createHmac } from 'node:crypto'
+import { randomBytes, createHmac, timingSafeEqual } from 'node:crypto'
 import { fields, fail } from './input.mjs'
 
 const id = () => randomBytes(24).toString('hex')
@@ -85,9 +85,13 @@ export function createAccess(clock = Date.now) {
       try { token = JSON.parse(Buffer.from(payment,'base64').toString('utf8')) } catch {}
     }
     const {nonce,exp,mac} = token?.payload ?? {}
+    const expectedMac = typeof nonce === 'string' && /^[a-f0-9]{48}$/.test(nonce) && Number.isSafeInteger(exp)
+      ? sign(nonce+':'+exp) : ''
+    const macOk = typeof mac === 'string' && mac.length === expectedMac.length &&
+      /^[a-f0-9]{64}$/.test(mac) &&
+      timingSafeEqual(Buffer.from(mac,'utf8'), Buffer.from(expectedMac,'utf8'))
     if (token?.x402Version !== 2 || JSON.stringify(token.accepted) !== JSON.stringify(offer.accepts[0]) ||
-        typeof nonce !== 'string' || !/^[a-f0-9]{48}$/.test(nonce) || !Number.isSafeInteger(exp) ||
-        mac !== sign(nonce+':'+exp) || encode(token) !== payment) fail(402,'access_required')
+        !expectedMac || !macOk || encode(token) !== payment) fail(402,'access_required')
     function check() {
       if (exp <= clock() || spent.has(nonce)) fail(402, 'invalid_voucher')
       if (spent.size >= 10000) fail(503, 'nonce_limit')

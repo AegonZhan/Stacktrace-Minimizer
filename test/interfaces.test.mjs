@@ -24,6 +24,8 @@ test('CLI strict loopback allowlist, rejects redirects, times out',async t=>{
   for(const s of ['https://localhost','http://localhost.evil','http://127.1','http://2130706433',
     'http://127.0.0.1:4173','http://localhost@evil','http://127.0.0.1/test','http://localhost:99999'])
     assert.throws(()=>origin(s))
+  assert.throws(()=>origin('http://127.0.0.1:99999'),/invalid_port/)
+  assert.throws(()=>origin('http://127.0.0.1:0'),/invalid_port/)
   assert.equal(origin('http://localhost:8791/'),'http://127.0.0.1:8791')
   let hits = 0
   const url = await listen(t,http.createServer((req,res)=>{
