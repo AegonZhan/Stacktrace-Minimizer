@@ -132,3 +132,11 @@ test('offline UI has safe sinks, locked controls and fresh states',()=>{
   assert.match(js,/status === 402\) \{\s*receipt = ''/)
   assert.match(js,/onchange = \(\) => reset\(\)/)
 })
+
+test('MCP worker deadline returns a tool error without blocking the session',async()=>{
+  const {session} = await import('../mcp/server.mjs')
+  const call = session(1)
+  const timed = await call('stacktrace_summary',{stacktrace:'x'.repeat(LIMIT)})
+  assert.equal(timed.isError,true)
+  assert.equal((await call('stacktrace_minimize',{})).structuredContent.status,'authorization_required')
+})

@@ -2,7 +2,7 @@ import { once } from 'node:events'
 
 const versions = ['2025-11-25','2025-06-18','2025-03-26','2024-11-05']
 const error = (code,message) => ({error:{code,message}})
-function dispatch(r,tools,call) {
+async function dispatch(r,tools,call) {
   switch (r.method) {
     case 'initialize': return {result:{
       protocolVersion: versions.includes(r.params?.protocolVersion) ? r.params.protocolVersion : versions[0],
@@ -13,7 +13,7 @@ function dispatch(r,tools,call) {
     case 'tools/list': return {result:{tools}}
     case 'tools/call':
       if (!tools.some(t => t.name === r.params?.name)) return error(-32602,'Unknown tool')
-      return {result:call(r.params.name,r.params.arguments)}
+      return {result:await call(r.params.name,r.params.arguments)}
     default: return error(-32601,'Method not found')
   }
 }
@@ -43,7 +43,7 @@ export async function serve(tools,call) {
       if (r?.jsonrpc !== '2.0' || typeof r.method !== 'string' ||
           ('id' in r && !['number','string'].includes(typeof r.id))) {
         await write(null,error(-32600,'Invalid request'))
-      } else if ('id' in r) await write(r.id,dispatch(r,tools,call))
+      } else if ('id' in r) await write(r.id,await dispatch(r,tools,call))
     }
   }
 }

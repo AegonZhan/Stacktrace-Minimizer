@@ -23,7 +23,7 @@ export function consent(value, now) {
 
 // State and signing key belong to one gateway or stdio process.
 export function createAccess(clock = Date.now) {
-  const tasks = new Map(), receipts = new Map(), owners = new Map(), spent = new Set()
+  const tasks = new Map(), receipts = new Map(), owners = new Map(), spent = new Map()
   const key = randomBytes(32)
   const sign = data => createHmac('sha256', key).update(data).digest('hex')
   let day = ''
@@ -93,11 +93,15 @@ export function createAccess(clock = Date.now) {
     if (token?.x402Version !== 2 || JSON.stringify(token.accepted) !== JSON.stringify(offer.accepts[0]) ||
         !expectedMac || !macOk || encode(token) !== payment) fail(402,'access_required')
     function check() {
-      if (exp <= clock() || spent.has(nonce)) fail(402, 'invalid_voucher')
+      const now = clock()
+      if (exp <= now || spent.has(nonce)) fail(402, 'invalid_voucher')
+      if (spent.size >= 10000) {
+        for (const [id, deadline] of spent) if (deadline <= now) spent.delete(id)
+      }
       if (spent.size >= 10000) fail(503, 'nonce_limit')
     }
     check()
-    return () => { check(); spent.add(nonce); return { sandbox: true } }
+    return () => { check(); spent.set(nonce,exp); return { sandbox: true } }
   }
   return { challenge, submit, voucher, authorize }
 }

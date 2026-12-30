@@ -110,11 +110,19 @@ test('strict calendar and task caps, expiry checked again at commit',()=>{
   now += 600000
   assert.throws(spend)
 })
-test('10000 used nonces never evicted and old token remains spent',()=>{
-  const access = createAccess(()=>1)
+test('10000 live nonces are protected, only expired slots are reclaimed',()=>{
+  let now = 1
+  const access = createAccess(()=>now)
   const first = access.voucher()
   access.authorize(null,first)()
-  for(let i=1;i<10000;i++) access.authorize(null,access.voucher())()
+  now++
+  const second = access.voucher()
+  access.authorize(null,second)()
+  for(let i=2;i<10000;i++) access.authorize(null,access.voucher())()
   assert.throws(()=>access.authorize(null,access.voucher()),/nonce_limit/)
   assert.throws(()=>access.authorize(null,first),/invalid_voucher/)
+  now = 120001
+  access.authorize(null,access.voucher())()
+  for (const token of [first,second]) assert.throws(()=>access.authorize(null,token),/invalid_voucher/)
+  assert.throws(()=>access.authorize(null,access.voucher()),/nonce_limit/)
 })
