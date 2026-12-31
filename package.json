@@ -11,7 +11,7 @@
   "engines": {
     "node": ">=24"
   },
-  "mcpName": "io.github.aegonzhan/stacktrace-minimizer",
+  "mcpName": "io.github.AegonZhan/stacktrace-minimizer",
   "bin": {
     "stacktrace-minimizer-mcp": "mcp/server.mjs"
   },

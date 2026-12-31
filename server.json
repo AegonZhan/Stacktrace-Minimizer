@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.aegonzhan/stacktrace-minimizer",
+  "name": "io.github.AegonZhan/stacktrace-minimizer",
   "title": "Stacktrace-Minimizer",
   "description": "Trim noisy Node.js, Python, JVM and Go stack traces for local debugging and AI review.",
   "version": "1.0.0",

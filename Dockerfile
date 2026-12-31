@@ -1,5 +1,5 @@
 FROM node:24-slim
-LABEL io.modelcontextprotocol.server.name="io.github.aegonzhan/stacktrace-minimizer"
+LABEL io.modelcontextprotocol.server.name="io.github.AegonZhan/stacktrace-minimizer"
 WORKDIR /app
 COPY . /app
 RUN chmod -R a-w /app
