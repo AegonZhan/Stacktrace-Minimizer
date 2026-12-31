@@ -1,11 +1,43 @@
 {
-  "name": "stacktrace-minimizer",
+  "name": "@aegonzhan/stacktrace-minimizer",
   "version": "1.0.0",
-  "private": true,
+  "description": "Trim noisy Node.js, Python, JVM and Go stack traces for local debugging and AI review.",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=24" },
-  "bin": { "stacktrace-agent": "bin/stacktrace-agent.mjs" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AegonZhan/Stacktrace-Minimizer.git"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "mcpName": "io.github.aegonzhan/stacktrace-minimizer",
+  "bin": {
+    "stacktrace-minimizer-mcp": "mcp/server.mjs"
+  },
+  "files": [
+    "mcp/",
+    "src/",
+    "bin/",
+    "samples/",
+    "web/",
+    "SKILL.md",
+    "llms.txt",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "glama.json",
+    "server.json"
+  ],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-agent",
+    "stack-trace",
+    "debugging",
+    "log-analysis"
+  ],
   "scripts": {
     "start": "node src/server.mjs",
     "mcp": "node mcp/server.mjs",

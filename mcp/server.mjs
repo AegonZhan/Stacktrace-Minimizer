@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { input, languages, samples, fail } from '../src/input.mjs'
 import { createAccess, normalize } from '../src/access.mjs'
 import { compute } from '../src/server.mjs'

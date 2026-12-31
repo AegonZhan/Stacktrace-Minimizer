@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.aegonzhan/stacktrace-minimizer",
+  "title": "Stacktrace-Minimizer",
+  "description": "Trim noisy Node.js, Python, JVM and Go stack traces for local debugging and AI review.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/AegonZhan/Stacktrace-Minimizer",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/aegonzhan/stacktrace-minimizer:1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
